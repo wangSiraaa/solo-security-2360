@@ -1,0 +1,29 @@
+synth_ime imported from: /workspace/synth_ime/engine.py
+cwd: /workspace
+git worktree check: same commit materials, independent checkout
+========================================================================
+Scenario 1: A and B both support bra->ka (base also does)
+[before A exits] counts_for('bra ') = {"ka": 3, "zu": 1}
+[before A exits] suggest('bra ')  = ['ka', 'zu']
+[before A exits] support for usage (bra, ka) = {"base": 1, "u5d6dba61866b": 1, "ue930770c49cc": 1}
+members live: ['u5d6dba61866b', 'ue930770c49cc']
+A exit result: revoked
+[after A exits] counts_for('bra ') = {"ka": 2}
+[after A exits] suggest('bra ')  = ['ka']
+[after A exits] support for usage (bra, ka) = {"base": 1, "ue930770c49cc": 1}
+members live: ['ue930770c49cc']
+========================================================================
+Scenario 2: exactly two members, same word bra->ka, no base
+[before any exit] counts_for('bra ') = {"ka": 2}
+[before any exit] suggest('bra ')  = ['ka']
+[before any exit] support for usage (bra, ka) = {"u5d6dba61866b": 1, "ue930770c49cc": 1}
+[after A exits (B remains)] counts_for('bra ') = {"ka": 1}
+[after A exits (B remains)] suggest('bra ')  = ['ka']
+[after A exits (B remains)] support for usage (bra, ka) = {"ue930770c49cc": 1}
+[after B exits too] counts_for('bra ') = {}
+[after B exits too] suggest('bra ')  = []
+[after B exits too] support for usage (bra, ka) = {}
+========================================================================
+OK: same word with two member supports loses exactly one count when
+one source exits; it survives while the other source remains and
+disappears only when the last covered source is returned.
